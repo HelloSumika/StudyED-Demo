@@ -1,0 +1,27 @@
+name: Chat Bot Branch CI
+
+on:
+  push:
+    branches: [Chat-bot-installation]
+  pull_request:
+    branches: [Chat-bot-installation]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install deps
+        run: npm install
+
+      - name: Build KB
+        run: npm run build:kb
+
+      - name: Run tests / lint
+        run: npm test --if-present
